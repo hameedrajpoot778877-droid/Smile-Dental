@@ -1,0 +1,63 @@
+{
+  "project": "bright-smile-dental-clinic",
+  "type": "full-stack-web-application",
+  "version": "1.0.0",
+  "lastUpdated": "2026-06-27",
+  "status": "feature-complete-v1-pending-live-verification",
+  "stack": {
+    "frontend": { "language": "vanilla-js", "framework": null, "buildStep": false, "css": "custom-tokens-system" },
+    "backend": { "runtime": "node", "minVersion": "18.0.0", "framework": "express@4", "moduleSystem": "commonjs" },
+    "database": { "engine": "mongodb", "orm": "mongoose@8" }
+  },
+  "completedModules": {
+    "backend": [
+      "config", "db-connection", "auth (jwt-rotation)", "appointments", "contact",
+      "services", "doctors", "testimonials", "gallery", "blog-cms",
+      "security-middleware", "rate-limiting", "csrf", "file-upload", "email", "logging", "seed-script"
+    ],
+    "frontendPublic": [
+      "design-tokens", "base-styles", "components", "animations", "interactive-components",
+      "index.html", "about.html", "services.html", "service-detail.html", "gallery.html",
+      "testimonials.html", "blog.html", "blog-post.html", "faq.html", "contact.html", "booking.html",
+      "robots.txt", "sitemap.xml", "sitemap-generator-script"
+    ],
+    "frontendAdmin": ["login", "dashboard", "appointments-management", "contacts-management"],
+    "infrastructure": ["docker-compose", "backend-dockerfile", "frontend-dockerfile-nginx", "root-package-json", "gitignore"],
+    "documentation": ["README", "docs/INSTALLATION", "docs/DEPLOYMENT", "docs/ARCHITECTURE", "docs/MAINTENANCE"]
+  },
+  "pendingModules": {
+    "frontendAdmin": ["services-management", "doctors-management", "testimonials-management", "gallery-management", "blog-management"],
+    "testing": ["jest-test-suite", "supertest-integration-tests", "mongodb-memory-server-setup"],
+    "verification": ["live-mongodb-integration-test", "lighthouse-audit", "axe-accessibility-audit"],
+    "polish": ["centralize-api-base-url-config", "404-page", "eslintrc"]
+  },
+  "dependencies": {
+    "backendRuntime": [
+      "express", "mongoose", "jsonwebtoken", "bcryptjs", "helmet", "cors", "csrf-csrf",
+      "express-rate-limit", "express-mongo-sanitize", "hpp", "xss", "express-validator",
+      "multer", "nodemailer", "slugify", "winston", "morgan", "compression",
+      "cookie-parser", "dotenv", "express-async-handler"
+    ],
+    "backendDev": ["nodemon", "jest", "supertest", "eslint"],
+    "frontend": []
+  },
+  "buildStatus": {
+    "backendSyntaxCheck": "passed",
+    "backendNoDbSmokeTest": "passed (17 middleware/route layers mounted, no live DB connection attempted)",
+    "frontendJsSyntaxCheck": "passed (all files)",
+    "htmlWellFormednessCheck": "passed (python html.parser, all files)",
+    "liveDbIntegrationTest": "never performed - no MongoDB available in build environment",
+    "lighthouseAudit": "never performed",
+    "accessibilityAudit": "never performed",
+    "automatedTestSuite": "not written"
+  },
+  "lastCompletedTask": "AI/developer handoff documentation folder (/ai-handoff/) - in progress, this file is part of it",
+  "nextTask": "Build admin/services.html + admin/js/services.js per TODO.md High Priority item 1",
+  "metadata": {
+    "designConcept": "the-arc (dental arch curve as recurring structural motif)",
+    "placeholderContentWarning": "ALL clinic-identifying content (name, address, phone, doctors, testimonials, stats, blog posts) is fictional placeholder data - see docs/MAINTENANCE.md before any real launch",
+    "apiBasePath": "/api/v1",
+    "totalNonNodeModulesFiles": 120,
+    "handoffPurpose": "Enable continuation by another AI session or developer without access to original conversation history"
+  }
+}
